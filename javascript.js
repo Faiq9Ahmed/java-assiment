@@ -1,223 +1,109 @@
-// ======================================================
-// 1. Check if a Number is Positive, Negative, or Zero
-// ======================================================
-
-let num = Number(prompt("Enter a number:"));
-
-if (num > 0) {
-    console.log("Positive");
-} else if (num < 0) {
-    console.log("Negative");
-} else {
-    console.log("Zero");
-}
-
-// ======================================================
-// 2. Determine the Larger of Two Numbers
-// ======================================================
-
-let num1 = Number(prompt("Enter first number:"));
-let num2 = Number(prompt("Enter second number:"));
-
-if (num1 > num2) {
-    console.log(num1 + " is larger");
-} else if (num2 > num1) {
-    console.log(num2 + " is larger");
-} else {
-    console.log("Both numbers are equal");
-}
-
-// ======================================================
-// 3. Even or Odd
-// ======================================================
-
-let number = Number(prompt("Enter a number:"));
-
-if (number % 2 === 0) {
-    console.log("Even");
-} else {
-    console.log("Odd");
-}
-
-// ======================================================
-// 4. Age Group Identifier
-// ======================================================
-
-let age = Number(prompt("Enter your age:"));
-
-if (age < 13) {
-    console.log("Child");
-} else if (age <= 19) {
-    console.log("Teenager");
-} else if (age <= 59) {
-    console.log("Adult");
-} else {
-    console.log("Senior Citizen");
-}
-
-// ======================================================
-// 5. Employee Bonus Calculator
-// ======================================================
-
-let salary = Number(prompt("Enter your salary:"));
-let bonus = 0;
-
-if (salary < 50000) {
-    bonus = salary * 0.20;
-} else if (salary <= 100000) {
-    bonus = salary * 0.10;
-} else {
-    bonus = 0;
-}
-
-console.log("Your bonus is: $" + bonus.toFixed(2));
-
-// ======================================================
-// 6 & 7. Nested Condition for Discount
-// ======================================================
-
-let customerType = prompt("Enter customer type (member/non-member):").toLowerCase();
-let purchase = Number(prompt("Enter purchase amount:"));
-let discount = 0;
-
-if (customerType === "member") {
-    if (purchase < 100) {
-        discount = purchase * 0.05;
-    } else if (purchase <= 500) {
-        discount = purchase * 0.10;
-    } else {
-        discount = purchase * 0.20;
-    }
-} else {
-    if (purchase < 500) {
-        discount = purchase * 0.02;
-    } else {
-        discount = purchase * 0.05;
+// P1: Print all even numbers from 1 to 10
+console.log("P1: Even numbers from 1 to 10");
+for (let i = 1; i <= 10; i++) {
+    if (i % 2 === 0) {
+        console.log(i);
     }
 }
 
-console.log("Discount: $" + discount.toFixed(2));
-console.log("Final Price: $" + (purchase - discount).toFixed(2));
-
-// ======================================================
-// 8. Rock, Paper, Scissors Game
-// ======================================================
-
-let userChoice = prompt("Enter rock, paper, or scissors:").toLowerCase();
-
-let choices = ["rock", "paper", "scissors"];
-let computerChoice = choices[Math.floor(Math.random() * 3)];
-
-console.log("You chose:", userChoice);
-console.log("Computer chose:", computerChoice);
-
-if (userChoice === computerChoice) {
-    console.log("Result: It's a tie!");
-} else if (
-    (userChoice === "rock" && computerChoice === "scissors") ||
-    (userChoice === "paper" && computerChoice === "rock") ||
-    (userChoice === "scissors" && computerChoice === "paper")
-) {
-    console.log("Result: You win!");
-} else {
-    console.log("Result: Computer wins!");
+// P2: Multiplication table
+console.log("\nP2: Multiplication Table");
+let num = Number(prompt("Enter a number"));
+for (let i = 1; i <= 10; i++) {
+    console.log(num + " x " + i + " = " + (num * i));
 }
 
-// ======================================================
-// 9. Traffic Signal Action (Ternary)
-// ======================================================
+// P3: Sum from a to b
+console.log("\nP3: Sum from a to b");
+let a = Number(prompt("Enter first number"));
+let b = Number(prompt("Enter second number"));
 
-let signal = prompt("Enter signal color:");
+let sum = 0;
+for (let i = a; i <= b; i++) {
+    sum += i;
+}
+console.log("Sum = " + sum);
 
-let action =
-    signal === "Red" ? "Stop" :
-    signal === "Yellow" ? "Get ready" :
-    signal === "Green" ? "Go" :
-    "Invalid signal";
+// P4: Print 10 to 1
+console.log("\nP4: Numbers from 10 to 1");
+for (let i = 10; i >= 1; i--) {
+    console.log(i);
+}
 
-console.log(action);
+// P5: Square of a number
+console.log("\nP5: Square of a number");
+let squareNum = Number(prompt("Enter a number"));
+console.log("Square = " + (squareNum * squareNum));
 
-// ======================================================
-// 10. Largest of Three Numbers (Nested Ternary)
-// ======================================================
+// P6: Count even and odd numbers
+console.log("\nP6: Count Even and Odd");
+let start = Number(prompt("Enter first number"));
+let end = Number(prompt("Enter second number"));
 
-let a = Number(prompt("Enter first number:"));
-let b = Number(prompt("Enter second number:"));
-let c = Number(prompt("Enter third number:"));
+let even = 0;
+let odd = 0;
 
-let largest =
-    (a >= b && a >= c) ? a :
-    (b >= a && b >= c) ? b :
-    c;
+for (let i = start; i <= end; i++) {
+    if (i % 2 === 0) {
+        even++;
+    } else {
+        odd++;
+    }
+}
 
-console.log("Largest number:", largest);
+console.log("Even = " + even);
+console.log("Odd = " + odd);
 
-// ======================================================
-// 11. Leap Year (Ternary)
-// ======================================================
+// P7: Factorial
+console.log("\nP7: Factorial");
+let factNum = Number(prompt("Enter a number"));
 
-let year = Number(prompt("Enter year:"));
+let fact = 1;
+for (let i = 1; i <= factNum; i++) {
+    fact *= i;
+}
+console.log("Factorial = " + fact);
 
-let leap =
-    (year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0))
-    ? "Leap Year"
-    : "Not a Leap Year";
+// P8: Triangle of stars
+console.log("\nP8: Triangle");
+for (let i = 1; i <= 5; i++) {
+    let stars = "";
+    for (let j = 1; j <= i; j++) {
+        stars += "*";
+    }
+    console.log(stars);
+}
 
-console.log(leap);
+// P9: Prime numbers between two values
+console.log("\nP9: Prime Numbers");
+let primeStart = Number(prompt("Enter first number"));
+let primeEnd = Number(prompt("Enter second number"));
 
-// ======================================================
-// 12. Validate User Input (Ternary)
-// ======================================================
+for (let i = primeStart; i <= primeEnd; i++) {
+    let prime = true;
 
-let input = prompt("Enter a number:");
-let value = Number(input);
+    if (i < 2) {
+        prime = false;
+    }
 
-let result =
-    isNaN(value) ? "Invalid input" :
-    value > 0 ? "Positive number" :
-    value === 0 ? "Zero" :
-    "Negative number";
+    for (let j = 2; j < i; j++) {
+        if (i % j === 0) {
+            prime = false;
+        }
+    }
 
-console.log(result);
+    if (prime) {
+        console.log(i);
+    }
+}
 
-// ======================================================
-// 13. Password Validation (Ternary)
-// ======================================================
+// P10: Odd numbers between two values
+console.log("\nP10: Odd Numbers");
+let oddStart = Number(prompt("Enter first number"));
+let oddEnd = Number(prompt("Enter second number"));
 
-let password = prompt("Enter password:");
-
-let strength =
-    password.length < 6 ? "Weak password" :
-    password.length <= 10 ? "Moderate password" :
-    "Strong password";
-
-console.log(strength);
-
-// ======================================================
-// 14. Determine a Number Type (Ternary)
-// ======================================================
-
-let n = Number(prompt("Enter a number:"));
-
-let type =
-    (n % 2 === 0 && n % 3 === 0) ? "Divisible by both" :
-    (n % 2 === 0) ? "Divisible by 2" :
-    (n % 3 === 0) ? "Divisible by 3" :
-    "Not divisible by 2 or 3";
-
-console.log(type);
-
-// ======================================================
-// 15. Student Performance Evaluation (Ternary)
-// ======================================================
-
-let attendance = Number(prompt("Enter attendance percentage:"));
-let marks = Number(prompt("Enter marks:"));
-
-let performance =
-    (attendance < 75 && marks < 40) ? "Fail due to both" :
-    (attendance < 75) ? "Poor attendance" :
-    (marks < 40) ? "Fail" :
-    "Pass";
-
-console.log(performance);
+for (let i = oddStart; i <= oddEnd; i++) {
+    if (i % 2 !== 0) {
+        console.log(i);
+    }
+}
